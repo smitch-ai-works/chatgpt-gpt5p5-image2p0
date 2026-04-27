@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT最新機能完全解説ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f7ff;
+    --white: #ffffff;
+    --surface: #f0f2ff;
+    --border: #dde1f5;
+    --text: #1a1a2e;
+    --text-sub: #5a5a7a;
+    --text-light: #8888aa;
+    --blue: #3a6cf4;
+    --blue-light: #eef2ff;
+    --blue-mid: #c7d4fd;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --green-mid: #bbf7d0;
+    --orange: #ea6c00;
+    --orange-light: #fff7ed;
+    --orange-mid: #fed7aa;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --purple-mid: #ddd6fe;
+    --yellow: #ca8a04;
+    --yellow-light: #fefce8;
+    --yellow-mid: #fef08a;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(60,80,180,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 400; line-height: 1.85; font-size: 15px; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #2d5be3 0%, #5b42f5 50%, #8b5cf6 100%); padding: 64px 24px 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%), radial-gradient(ellipse 50% 60% at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%); }
+  .hero-eyebrow { display: inline-block; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 16px; margin-bottom: 20px; position: relative; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(24px, 5.5vw, 44px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #fff; margin-bottom: 14px; position: relative; }
+  .hero-sub { color: rgba(255,255,255,0.82); font-size: 15px; max-width: 500px; margin: 0 auto 28px; position: relative; }
+  .hero-meta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; }
+  .hero-meta-item { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 100px; padding: 6px 16px; font-size: 12px; color: rgba(255,255,255,0.9); }
+  .hero-meta-item strong { color: #fff; }
+
+  /* TOC */
+  .toc-wrap { max-width: 740px; margin: 36px auto 0; padding: 0 20px; }
+  .toc { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow); }
+  .toc-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 12px; }
+  .toc a { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); transition: color 0.18s; }
+  .toc a:last-child { border-bottom: none; }
+  .toc a:hover { color: var(--blue); }
+  .toc-num { font-size: 11px; color: var(--text-light); min-width: 22px; font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 740px; margin: 44px auto 80px; padding: 0 20px; display: flex; flex-direction: column; gap: 48px; }
+
+  /* SECTION CARD */
+  .section-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .section-head { padding: 28px 30px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 16px; }
+  .section-emoji { font-size: 32px; line-height: 1; margin-top: 2px; }
+  .section-num-label { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
+  .section-head.blue .section-num-label { color: var(--blue); }
+  .section-head.purple .section-num-label { color: var(--purple); }
+  .section-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(18px, 3.5vw, 24px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 4px; }
+  .section-head .sub { font-size: 13px; color: var(--text-sub); }
+  .section-body { padding: 28px 30px; display: flex; flex-direction: column; gap: 28px; }
+
+  /* BLOCK TITLE */
+  .block-title { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 22px; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 0; width: 2px; background: var(--border); border-radius: 2px; }
+  .tl-item { position: relative; margin-bottom: 18px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot { position: absolute; left: -18px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--border); }
+  .tl-dot.active { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(58,108,244,0.15); }
+  .tl-date { font-size: 11px; font-weight: 700; color: var(--text-light); margin-bottom: 1px; }
+  .tl-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .tl-desc { font-size: 13px; color: var(--text-sub); line-height: 1.65; }
+
+  /* FEATURE CARDS */
+  .feature-list { display: flex; flex-direction: column; gap: 12px; }
+  .fcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+  .fcard-num { width: 26px; height: 26px; border-radius: 8px; background: var(--blue-light); color: var(--blue); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .fcard-content h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; }
+  .fcard-content p { font-size: 13px; color: var(--text-sub); line-height: 1.75; }
+  .fcard-content p strong { color: var(--text); font-weight: 600; }
+
+  /* USE CASES */
+  .usecase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 480px) { .usecase-grid { grid-template-columns: 1fr; } }
+  .ucard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; }
+  .ucard-icon { font-size: 18px; margin-bottom: 6px; }
+  .ucard h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .ucard p { font-size: 12px; color: var(--text-sub); line-height: 1.6; }
+
+  /* CALLOUT */
+  .callout { border-radius: var(--radius-sm); padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start; }
+  .callout.info { background: var(--blue-light); border: 1px solid var(--blue-mid); }
+  .callout.success { background: var(--green-light); border: 1px solid var(--green-mid); }
+  .callout.tip { background: var(--purple-light); border: 1px solid var(--purple-mid); }
+  .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout-title { font-size: 12px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .callout.info .callout-title { color: var(--blue); }
+  .callout.success .callout-title { color: var(--green); }
+  .callout.tip .callout-title { color: var(--purple); }
+  .callout p { font-size: 13px; color: var(--text-sub); line-height: 1.75; }
+  .callout p strong { color: var(--text); font-weight: 600; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr { background: var(--surface); }
+  th { text-align: left; padding: 11px 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-sub); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; border-radius: 100px; padding: 3px 10px; white-space: nowrap; }
+  .badge-free { background: var(--green-light); color: var(--green); border: 1px solid var(--green-mid); }
+  .badge-paid { background: var(--orange-light); color: var(--orange); border: 1px solid var(--orange-mid); }
+  .badge-pro  { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-mid); }
+  .badge-no   { background: #f5f5f5; color: #999; border: 1px solid #e0e0e0; }
+
+  /* IMAGE EXAMPLES */
+  .img-examples { display: flex; flex-direction: column; gap: 20px; }
+  .img-example { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .img-example-header { background: var(--surface); padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .img-example-label { font-size: 12px; font-weight: 700; color: var(--text); }
+  .img-example-tag { font-size: 11px; font-weight: 700; border-radius: 100px; padding: 2px 10px; margin-left: auto; }
+  .img-example-tag.free { background: var(--green-light); color: var(--green); border: 1px solid var(--green-mid); }
+  .img-example-tag.paid { background: var(--orange-light); color: var(--orange); border: 1px solid var(--orange-mid); }
+  .img-example-body { padding: 16px; }
+  .img-example-caption { font-size: 13px; color: var(--text-sub); margin-bottom: 12px; line-height: 1.7; background: var(--surface); border-radius: 8px; padding: 10px 13px; border-left: 3px solid var(--border); }
+  .img-example-caption strong { color: var(--text); }
+
+  /* 画像スロット：画像があるとき */
+  .img-slot { width: 100%; border-radius: 8px; overflow: hidden; }
+  .img-slot img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); }
+
+  /* 画像スロット：プレースホルダー（画像未設定時） */
+  .img-slot.placeholder { background: var(--surface); border: 2px dashed var(--border); border-radius: 8px; min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }
+  .img-slot.placeholder .ph-icon { font-size: 28px; }
+  .img-slot.placeholder .ph-text { font-size: 12px; color: var(--text-light); line-height: 1.6; }
+  .img-slot.placeholder .ph-filename { font-size: 11px; font-weight: 700; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; color: var(--text-sub); font-family: monospace; }
+
+  /* SUMMARY */
+  .summary-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .summary-head { background: linear-gradient(135deg, #1e40af, #4f46e5); padding: 24px 30px; color: #fff; }
+  .summary-head h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+  .summary-head p { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 4px; }
+  .summary-body { padding: 28px 30px; display: flex; flex-direction: column; gap: 20px; }
+  .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 520px) { .sum-grid { grid-template-columns: 1fr; } }
+  .sum-box { border-radius: var(--radius-sm); padding: 18px 20px; }
+  .sum-box.paid { background: var(--orange-light); border: 1px solid var(--orange-mid); }
+  .sum-box.free { background: var(--green-light); border: 1px solid var(--green-mid); }
+  .sum-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .sum-box.paid .sum-tag { color: var(--orange); }
+  .sum-box.free .sum-tag { color: var(--green); }
+  .sum-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .sum-box ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .sum-box li { font-size: 13px; color: var(--text-sub); display: flex; gap: 6px; align-items: flex-start; }
+  .sum-box li::before { content: '✓'; font-weight: 700; flex-shrink: 0; }
+  .sum-box.paid li::before { color: var(--orange); }
+  .sum-box.free li::before { color: var(--green); }
+  .sum-note { font-size: 14px; color: var(--text-sub); line-height: 1.85; padding: 18px 20px; background: var(--blue-light); border: 1px solid var(--blue-mid); border-radius: var(--radius-sm); }
+  .sum-note strong { color: var(--text); font-weight: 700; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-light); background: var(--white); }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .section-body, .summary-body { padding: 22px 18px; }
+    .section-head { padding: 22px 18px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">2026年4月 最新版</div>
+  <h1>ChatGPT<br>最新機能完全解説ガイド</h1>
+  <p class="hero-sub">2つの大きなアップデートを、できるだけわかりやすくまとめました</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">📅 更新日：<strong>2026年4月27日</strong></div>
+    <div class="hero-meta-item">🎯 対象：<strong>ChatGPT初心者〜中級者</strong></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc-wrap">
+  <div class="toc">
+    <div class="toc-title">もくじ</div>
+    <a href="#gpt55"><span class="toc-num">01</span>🧠 GPT-5.5 — 指示が少なくても動く、賢いアシスタントへ</a>
+    <a href="#images"><span class="toc-num">02</span>🎨 ChatGPT Images 2.0 — AI画像生成が別次元に</a>
+    <a href="#summary"><span class="toc-num">03</span>✅ まとめ — 誰が何を使えるか一目でわかる</a>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ===================== SECTION 1: GPT-5.5 ===================== -->
+  <div class="section-card" id="gpt55">
+    <div class="section-head blue">
+      <div class="section-emoji">🧠</div>
+      <div>
+        <div class="section-num-label">Section 01</div>
+        <h2>GPT-5.5<br>指示が少なくても動く、賢いアシスタントへ</h2>
+        <p class="sub">2026年4月23日リリース ／ 有料プランのみ（Plus・Pro・Business・Enterprise）</p>
+      </div>
+    </div>
+
+    <div class="section-body">
+
+      <div>
+        <div class="block-title">🕐 これまでの流れ</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2025年8月</div>
+            <div class="tl-title">GPT-5 登場</div>
+            <div class="tl-desc">ChatGPT史上最大のアップデート。全ユーザーへ開放。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2025年12月</div>
+            <div class="tl-title">GPT-5.2</div>
+            <div class="tl-desc">資料作成・長い文章の読み込みなど、仕事で使う機能が強化。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026年3月</div>
+            <div class="tl-title">GPT-5.4</div>
+            <div class="tl-desc">プログラミングや複雑な処理の精度をさらに改善。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot active"></div>
+            <div class="tl-date">2026年4月23日</div>
+            <div class="tl-title">GPT-5.5 ← 今ここ</div>
+            <div class="tl-desc">「細かく指示しなくても自分で動く」ことに特化した進化。GPT-5.5 Pro も同時公開。前のバージョンからわずか6週間というハイペースでのリリースです。</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="block-title">🚀 何がどう変わったのか</div>
+        <div class="feature-list">
+          <div class="fcard">
+            <div class="fcard-num">1</div>
+            <div class="fcard-content">
+              <h3>「なんとなくこんな感じで」が通じるようになった</h3>
+              <p>これまでは「まず要約して、次に比較して、最後にメール形式にして」と手順を細かく書かないとうまく動きませんでした。GPT-5.5では、<strong>ざっくり頼んでも自分で考えて動いてくれます</strong>。「この資料をまとめて、上司に出せる形にして」それだけで完成に近いものが返ってきます。</p>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="fcard-num">2</div>
+            <div class="fcard-content">
+              <h3>「調べる→まとめる→文書にする」を自分でつなげてやり切る</h3>
+              <p>これまではステップごとに人間が次の指示を出す必要がありました。GPT-5.5は、<strong>ネット検索・データ整理・文書作成といった複数の作業を自分でつなぎ合わせて最後まで仕上げます</strong>。途中でエラーが出ても自分で修正します。</p>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="fcard-num">3</div>
+            <div class="fcard-content">
+              <h3>プログラミングがさらに得意に（知識ゼロでも活用できる）</h3>
+              <p>「コードを書く力」が大幅に上がっています。「毎日のExcel作業を自動化したい」「このエラーどこが間違ってる？」といった相談に、<strong>専門知識がなくても使えるレベルで答えてくれます</strong>。</p>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="fcard-num">4</div>
+            <div class="fcard-content">
+              <h3>賢くなっても速さは変わらない</h3>
+              <p>処理が複雑になると動作が重くなりがちですが、GPT-5.5は<strong>前のバージョンと同じくらいのレスポンス速度</strong>を保っています。大量の資料を読み込ませても快適に使えます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="block-title">💼 こんな場面で使えます（例）</div>
+        <div class="usecase-grid">
+          <div class="ucard">
+            <div class="ucard-icon">📊</div>
+            <h4>データ分析・レポート</h4>
+            <p>アンケート結果を渡して「リスクが高い順に分けて」と依頼するだけでOK</p>
+          </div>
+          <div class="ucard">
+            <div class="ucard-icon">📋</div>
+            <h4>長い書類のチェック</h4>
+            <p>PDFや規約を読み込ませて「この条件に当てはまる部分だけ教えて」</p>
+          </div>
+          <div class="ucard">
+            <div class="ucard-icon">📝</div>
+            <h4>週次レポートの下書き</h4>
+            <p>バラバラのメモや数字を渡して「いつもの形式にまとめて」</p>
+          </div>
+          <div class="ucard">
+            <div class="ucard-icon">💻</div>
+            <h4>Excel・業務の自動化相談</h4>
+            <p>「この繰り返し作業を自動化したい」相談から実際のコード作成まで</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="block-title">📋 プランごとに使える機能</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>プラン</th>
+                <th>GPT-5.5（通常版）</th>
+                <th>GPT-5.5 Thinking</th>
+                <th>GPT-5.5 Pro（最上位）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>無料（Free）</td>
+                <td><span class="badge badge-no">❌ 使えない</span></td>
+                <td><span class="badge badge-no">❌</span></td>
+                <td><span class="badge badge-no">❌</span></td>
+              </tr>
+              <tr>
+                <td>Plus（月額$20 ≒ 約3,000円）</td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+                <td><span class="badge badge-no">❌</span></td>
+              </tr>
+              <tr>
+                <td>Pro / Business / Enterprise</td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+                <td><span class="badge badge-pro">✅ 使える</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="callout tip">
+            <div class="callout-icon">💡</div>
+            <div class="callout-body">
+              <div class="callout-title">GPT-5.5 Pro ってどんなとき使う？</div>
+              <p>Pro・Business・Enterpriseの人だけが使える最上位版です。法律の調査、複雑なデータ分析、専門的な文書作成など、<strong>「とにかく精度を最大限に上げたい」</strong>場面で使います。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================== SECTION 2: Images 2.0 ===================== -->
+  <div class="section-card" id="images">
+    <div class="section-head purple">
+      <div class="section-emoji">🎨</div>
+      <div>
+        <div class="section-num-label">Section 02</div>
+        <h2>ChatGPT Images 2.0<br>AI画像生成が別次元に進化</h2>
+        <p class="sub">2026年4月21日リリース ／ 基本機能は全員無料で使えます！</p>
+      </div>
+    </div>
+
+    <div class="section-body">
+
+      <div class="callout success">
+        <div class="callout-icon">🎉</div>
+        <div class="callout-body">
+          <div class="callout-title">まず知っておいてほしいこと</div>
+          <p>基本的な画像生成は<strong>無料ユーザーも含む全員が使えます</strong>。ChatGPTで「〇〇の画像を作って」と入力するだけ。特別な設定は不要で、すでに新しいエンジンに切り替わっています。</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="block-title">🌟 5つの大きな進化ポイント</div>
+        <div class="feature-list">
+          <div class="fcard">
+            <div class="fcard-num">1</div>
+            <div class="fcard-content">
+              <h3>日本語テキストが入った画像が作れるようになった</h3>
+              <p>これまでAI画像に日本語を入れようとすると、文字が「謎の象形文字」になっていました。Images 2.0では<strong>日本語・韓国語・中国語などが正確に表示</strong>されます。議事録をポスターにしたり、日本語の案内図を作ったりが実用レベルになりました。</p>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="fcard-num">2</div>
+            <div class="fcard-content">
+              <h3>「考えてから描く」— 資料を読み込んで自動で図解してくれる</h3>
+              <p>今まで画像生成AIは「言われた通りに描く」だけでした。Images 2.0は<strong>まず内容を理解してから作成します</strong>。「この仕様書を図解して」と頼むと、内容を読み込んで構成を考え、わかりやすいレイアウトで仕上げてくれます（※有料プランのThinkingモード限定）。</p>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="fcard-num">3</div>
+            <div class="fcard-content">
+              <h3>細かい要素も崩れない・どんなスタイルでも再現できる</h3>
+              <p>小さな文字、アイコンがぎっしり並んだ図、画面のデザイン見本、ピクセルアート、漫画風——これまで苦手だった<strong>細かく複雑な表現が正確に再現</strong>できるようになりました。「AIっぽい不自然さ」も大幅に減っています。</p>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="fcard-num">4</div>
+            <div class="fcard-content">
+              <h3>縦長・横長・正方形、サイズが自由に指定できる</h3>
+              <p>以前は正方形ばかりでしたが、<strong>Webバナー用の横長、スマホ向けの縦長、プレゼン資料用の横16：縦9</strong>など、用途に合ったサイズを最初から指定できます。後から切り抜く手間がなくなります。</p>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="fcard-num">5</div>
+            <div class="fcard-content">
+              <h3>統一感を保ったまま最大8枚を一度に作れる（有料）</h3>
+              <p>有料プランのThinkingモードでは、<strong>1回の指示で最大8枚の画像を、同じ雰囲気・同じ色・同じスタイルで</strong>作れます。スライド用の挿絵セットや、SNS用の複数サイズ展開が一気にできます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 画像サンプル -->
+      <div>
+        <div class="block-title">🖼️ 実際の生成例</div>
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:16px; line-height:1.7;">
+          ChatGPT Images 2.0 で実際に生成した画像の例です。<br>
+          画像ファイル（.png）をアップロードすると、各スロットに自動で表示されます。<br>
+          <b>※ちなみにこれ、、全部一発出し！！凄すぎる...</b>
+        </p>
+
+        <div class="img-examples">
+
+          <!-- 例1 -->
+          <div class="img-example">
+            <div class="img-example-header">
+              <div class="img-example-label">例① 日本語テキスト入りポスター</div>
+              <!-- <div class="img-example-tag free">🆓 無料で使える</div> -->
+            </div>
+            <div class="img-example-body">
+              <p class="img-example-caption">
+                <strong>使い方：</strong>「春のイベント告知ポスターを作って。タイトルは『春の感謝祭』、日時は4月29日（土）、会場は東京公民館。明るく温かい雰囲気で。」<br>
+                → 日本語テキストが崩れず、そのままチラシとして使えるレベルの出力が得られます。
+              </p>
+              <!--
+                ▼ 画像を表示したい場合は、下の img タグのコメントアウトを外し、
+                  src に画像ファイル名（例: sample_poster.png）を入れてください。
+                ▼ 画像ファイルは、このHTMLと同じフォルダに置いてください。
+              -->
+              <div class="img-slot"><img src="sample_poster.png" alt="日本語テキスト入りポスターのサンプル"></div>
+            </div>
+          </div>
+
+          <!-- 例2 -->
+          <div class="img-example">
+            <div class="img-example-header">
+              <div class="img-example-label">例② 資料から自動生成した図解</div>
+              <!-- <div class="img-example-tag paid">💳 有料（Thinking）</div> -->
+            </div>
+            <div class="img-example-body">
+              <p class="img-example-caption">
+                <strong>使い方：</strong>テキストや資料をアップロードして「これをわかりやすい図解にして」と一言。<br>
+                → 内容を読み込み、どんな図にすべきかを自ら考えて、整理されたレイアウトで出力します。
+              </p>
+              <div class="img-slot"><img src="sample_diagram.png" alt="図解サンプル"></div>
+            </div>
+          </div>
+
+          <!-- 例3 -->
+          <div class="img-example">
+            <div class="img-example-header">
+              <div class="img-example-label">例③ 統一感のある複数枚生成</div>
+              <!-- <div class="img-example-tag paid">💳 有料（Thinking）</div> -->
+            </div>
+            <div class="img-example-body">
+              <p class="img-example-caption">
+                <strong>使い方：</strong>「SNS投稿用の夏フェアバナーを4パターン作って。統一したカラーと雰囲気で。」<br>
+                → 色調・スタイルを保ったまま複数パターンを一度に出力。1枚ずつ作る手間がなくなります。
+              </p>
+              <div class="img-slot"><img src="sample_batch.png" alt="複数枚生成サンプル"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="block-title">📋 プランごとに使える機能</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>機能</th>
+                <th>無料</th>
+                <th>有料（Plus以上）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>基本の画像生成</td>
+                <td><span class="badge badge-free">✅ 使える</span></td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+              </tr>
+              <tr>
+                <td>日本語テキスト入り画像</td>
+                <td><span class="badge badge-free">✅ 使える</span></td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+              </tr>
+              <tr>
+                <td>縦長・横長など自由なサイズ指定</td>
+                <td><span class="badge badge-free">✅ 使える</span></td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+              </tr>
+              <tr>
+                <td>最大8枚の統一感ある連続生成</td>
+                <td><span class="badge badge-no">❌ 使えない</span></td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+              </tr>
+              <tr>
+                <td>高解像度（2K）出力</td>
+                <td><span class="badge badge-no">❌ 使えない</span></td>
+                <td><span class="badge badge-paid">✅ 使える</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="callout info">
+            <div class="callout-icon">▶️</div>
+            <div class="callout-body">
+              <div class="callout-title">まずここから試してみましょう！</div>
+              <p>ChatGPTを開いて「〇〇の画像を作って」と入力するだけでOK。無料で今すぐ体験できます。日本語テキストが正確に表示されるのを見ると、これまでとの違いにきっと驚くはずです。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================== SECTION 3: SUMMARY ===================== -->
+  <div class="summary-card" id="summary">
+    <div class="summary-head">
+      <h2>✅ まとめ</h2>
+      <p>誰が・何を・今すぐ使えるか、一目でわかるようにまとめました</p>
+    </div>
+    <div class="summary-body">
+      <div class="sum-grid">
+        <div class="sum-box paid">
+          <div class="sum-tag">💳 課金ユーザー向け</div>
+          <h3>GPT-5.5</h3>
+          <ul>
+            <li>ざっくり頼んでも自分で動く</li>
+            <li>複数の作業をつなげて完結</li>
+            <li>コード・自動化の相談が得意</li>
+            <li>速度は前バージョンと同水準</li>
+            <li>Plus（月約3,000円）から使える</li>
+          </ul>
+        </div>
+        <div class="sum-box free">
+          <div class="sum-tag">🆓 全員が今すぐ使える</div>
+          <h3>ChatGPT Images 2.0</h3>
+          <ul>
+            <li>日本語が崩れない！</li>
+            <li>縦横サイズが自由に指定できる</li>
+            <li>どんなスタイルも高精度で再現</li>
+            <li>資料から図解を自動生成（有料）</li>
+            <li>最大8枚の連作生成（有料）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sum-note">
+        <strong>無料ユーザーの方へ：</strong>GPT-5.5は残念ながら課金しないと使えません。でも「AIがこんな風に進化している」と知っておくことは、今後かならず役に立ちます。一方、<strong>Images 2.0の基本機能は今日から無料で使えます</strong>。まずは「日本語入りのポスターを作って」と入力してみてください。これまでのAI画像とまったく違う体験ができるはずです。
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<footer>
+  情報は公開情報をもとに作成 ／ 詳細は <a href="https://openai.com" target="_blank">openai.com</a> をご確認ください ／ 最終更新：2026年4月27日
+</footer>
+
+</body>
+</html>
